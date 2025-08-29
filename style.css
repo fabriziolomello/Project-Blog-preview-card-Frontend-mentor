@@ -1,0 +1,150 @@
+/* ========== RESET BÁSICO ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ========== VARIABLES ========== */
+:root {
+  --yellow: hsl(47, 88%, 63%);
+  --black: hsl(0, 0%, 7%);
+  --grey: hsl(0, 0%, 42%);
+  --white: #fff;
+  --radius: 20px;
+  --font-main: "Figtree", sans-serif;
+}
+
+/* ========== ESTILOS BASE ========== */
+body {
+  font-family: var(--font-main);
+  background-color: var(--yellow);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--black);
+}
+
+/* ========== TARJETA PRINCIPAL ========== */
+.card{
+  background-color: var(--white);
+  border: 1.5px solid var(--black);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 0 var(--black);
+  max-width: 384px;
+  width: 100%;
+  padding: 24px;           /* 👈 crea el borde blanco alrededor de todo */
+  /* overflow: hidden;  👈 sacar si aún está */
+}
+
+/* ========== IMAGEN DE LA TARJETA ========== */
+
+.card__hero{
+  width: 100%;
+  display: block;
+  border-radius: 10px;     /* esquinas redondeadas de la imagen */
+  object-fit: cover;
+  aspect-ratio: 4/3;
+  /* ❌ NO usar margin aquí en desktop */
+}
+
+/* ========== CUERPO DE LA TARJETA ========== */
+
+.card__body{ padding: 16px 0 0; }  /* top un poco de aire, lados ya los da .card */
+
+/* Badge */
+.badge {
+  display: inline-block;
+  background: var(--yellow);
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+/* Fecha */
+.date {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+/* Título */
+.title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+/* Descripción */
+.excerpt {
+  color: var(--grey);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* ========== AUTOR ========== */
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;       /* espacio entre imagen y nombre */
+}
+
+.author img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;      /* lo hace circular */
+  border: 1px solid var(--black);
+}
+
+.author__name {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* ========== ATTRIBUTION ========== */
+.attribution {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 11px;
+  color: hsl(228, 45%, 44%);
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 400px){
+  body{
+    display: block;
+    padding: 60px 24px;      /* aire amarillo */
+  }
+
+  .card{
+    margin: 0 auto;
+    max-width: 327px;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 0 var(--black);
+    padding: 24px;      /* mantiene el borde blanco también en mobile */
+  }
+
+  .card__hero{
+    width: 100%;
+    border-radius: 10px;
+    /* sin margin */
+  }
+
+  .card__body{ padding-top: 16px; }
+  .title{ font-size: 1.25rem; }
+}
